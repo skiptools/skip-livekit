@@ -14,8 +14,8 @@ let package = Package(
         .library(name: "SkipLiveKit", type: .dynamic, targets: ["SkipLiveKit"]),
     ],
     dependencies: [
-        .package(url: "https://source.skip.tools/skip.git", from: "1.3.3"),
-        .package(url: "https://source.skip.tools/skip-ui.git", from: "1.0.0"),
+        .package(url: "https://github.com/skiptools/skip.git", from: "1.3.3"),
+        .package(url: "https://github.com/skiptools/skip-ui.git", from: "1.0.0"),
         .package(url: "https://github.com/livekit/client-sdk-swift.git", from: "2.3.1"),
     ],
     targets: [
@@ -31,7 +31,7 @@ let package = Package(
 )
 
 if Context.environment["SKIP_BRIDGE"] ?? "0" != "0" {
-    package.dependencies += [.package(url: "https://source.skip.tools/skip-fuse-ui.git", from: "1.0.0")]
+    package.dependencies += [.package(url: "https://github.com/skiptools/skip-fuse-ui.git", from: "1.0.0")]
     package.targets.forEach({ target in
         target.dependencies += [.product(name: "SkipFuseUI", package: "skip-fuse-ui")]
     })
